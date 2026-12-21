@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Let It Cook!</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<script>
+// 執行錯誤直接顯示在畫面底部，方便手機上除錯
+window.addEventListener('error', e => {
+  const d = document.createElement('pre');
+  d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;max-height:40%;overflow:auto;margin:0;padding:8px;background:#900;color:#fff;font-size:12px;z-index:99';
+  d.textContent = '錯誤：' + e.message + '\n' + (e.filename || '').split('/').pop() + ':' + e.lineno;
+  document.body.appendChild(d);
+});
+</script>
+</head>
+<body>
+<!-- 遊戲畫面（p5 畫布，所有美術與按鈕都畫在裡面） -->
+<div id="stage"></div>
+
+<div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+<script src="data/config.js"></script>
+<script src="data/registry.js"></script>
+<script src="data/foods.js"></script>
+<script src="data/themes.js"></script>
+<script src="data/cookware.js"></script>
+<script src="data/recipes.js"></script>
+<script src="systems/art.js"></script>
+<script src="systems/storage.js"></script>
+<script src="systems/cooking.js"></script>
+<script src="entities/FoodEntity.js"></script>
+<script src="ui/hud.js"></script>
+<script src="ui/lightbox.js"></script>
+<script src="ui/codex.js"></script>
+<script src="ui/shop.js"></script>
+<script src="ui/unlockfx.js"></script>
+<script src="ui/tutorial.js"></script>
+<script src="scenes/HomeScene.js"></script>
+<script src="scenes/BasketScene.js"></script>
+<script src="scenes/CounterScene.js"></script>
+<script src="scenes/PotScene.js"></script>
+<script src="sketch.js"></script>
+</body>
+</html>
